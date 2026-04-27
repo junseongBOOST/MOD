@@ -1,0 +1,162 @@
+:root {
+  --bg: #101523;
+  --card: #1a2236;
+  --text: #e9efff;
+  --muted: #9faecc;
+  --accent: #63c5ff;
+  --danger: #ff6f6f;
+  --ok: #73e49c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #0f1420 0%, #171f32 100%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #2f3d5e;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.sub {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.hidden {
+  display: none;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+}
+
+.starter-grid,
+.battle-grid,
+.skill-grid,
+.item-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.starter-grid,
+.battle-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.skill-grid,
+.item-grid {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.monster-card p {
+  margin: 6px 0;
+}
+
+.monster-image-wrap {
+  width: 100%;
+  min-height: 150px;
+  border-radius: 10px;
+  background: #121a2c;
+  border: 1px dashed #30476e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.monster-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.fallback-box {
+  width: 100%;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--muted);
+}
+
+button {
+  border: 1px solid #3d5381;
+  background: #263757;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  min-height: 44px;
+  font-size: 0.95rem;
+}
+
+button:hover {
+  background: #2e446e;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.big-btn {
+  width: 100%;
+  margin-top: 12px;
+  font-size: 1.05rem;
+}
+
+.log-box {
+  max-height: 220px;
+  overflow-y: auto;
+  background: #10192c;
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid #2d4269;
+}
+
+.log-line {
+  margin: 0 0 8px;
+  color: #d6e2ff;
+}
+
+.shop-message {
+  min-height: 22px;
+  color: var(--ok);
+}
+
+.shop-message.error {
+  color: var(--danger);
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 8px;
+  }
+
+  button {
+    font-size: 1rem;
+  }
+}
