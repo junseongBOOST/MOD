@@ -1,0 +1,68 @@
+// 기술 데이터만 관리하는 파일입니다.
+// script.js는 이 배열을 읽어 전투에 사용합니다.
+window.SKILLS = [
+  {
+    id: "spark_jab",
+    name: "스파크 잽",
+    type: "electric",
+    power: 12,
+    accuracy: 95,
+    description: "전기 속성의 빠른 찌르기 공격",
+  },
+  {
+    id: "rock_crush",
+    name: "락 크러시",
+    type: "earth",
+    power: 15,
+    accuracy: 85,
+    description: "무거운 바위로 내려찍는 강한 공격",
+  },
+  {
+    id: "vine_whip",
+    name: "바인 휩",
+    type: "nature",
+    power: 11,
+    accuracy: 96,
+    description: "덩굴을 휘둘러 안정적으로 피해를 준다",
+  },
+  {
+    id: "flame_tap",
+    name: "플레임 탭",
+    type: "fire",
+    power: 13,
+    accuracy: 90,
+    description: "화염의 타격을 짧게 집중시킨다",
+  },
+  {
+    id: "gust_slice",
+    name: "거스트 슬라이스",
+    type: "wind",
+    power: 10,
+    accuracy: 100,
+    description: "바람 칼날로 빠르게 베어낸다",
+  },
+  {
+    id: "tide_pulse",
+    name: "타이드 펄스",
+    type: "water",
+    power: 14,
+    accuracy: 88,
+    description: "물결을 압축해 발사한다",
+  },
+  {
+    id: "shadow_peck",
+    name: "섀도우 펙",
+    type: "shadow",
+    power: 9,
+    accuracy: 100,
+    description: "짧고 정확한 그림자 연타",
+  },
+  {
+    id: "meteor_dive",
+    name: "메테오 다이브",
+    type: "cosmic",
+    power: 19,
+    accuracy: 80,
+    description: "운석처럼 돌진하는 고위력 공격",
+  },
+];
