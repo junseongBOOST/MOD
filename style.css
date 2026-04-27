@@ -73,6 +73,10 @@ body {
   display: none;
 }
 
+.screen {
+  margin-bottom: 12px;
+}
+
 .hud {
   display: flex;
   justify-content: space-between;

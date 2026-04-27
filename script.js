@@ -569,12 +569,15 @@
     setScreen("gameover");
   }
 
-  function renderShop() {
+  function renderShop(options = {}) {
     const stats = getTotalPlayerStats();
+    const message = options.message || "아이템을 구매하고 다음 전투를 준비하세요.";
+    const isError = Boolean(options.isError);
+
     el.shopGold.textContent = String(state.gold);
     el.shopHp.textContent = `${state.player.currentHp}/${stats.maxHp}`;
-    el.shopMessage.textContent = "아이템을 구매하고 다음 전투를 준비하세요.";
-    el.shopMessage.classList.remove("error");
+    el.shopMessage.textContent = message;
+    el.shopMessage.classList.toggle("error", isError);
 
     el.shopItemList.innerHTML = "";
     window.ITEMS.forEach((item) => {
@@ -608,18 +611,16 @@
     if (!item) return;
 
     if (state.gold < item.price) {
-      el.shopMessage.textContent = "골드가 부족합니다.";
-      el.shopMessage.classList.add("error");
-      renderShop();
+      renderShop({ message: "골드가 부족합니다.", isError: true });
       return;
     }
 
     state.gold -= item.price;
-    applyItemEffect(item);
+    const itemMessage = applyItemEffect(item);
     audioManager.playSfx("buy");
     appendLog(`상점: ${item.name} 구매.`);
 
-    renderShop();
+    renderShop({ message: itemMessage, isError: false });
   }
 
   function applyItemEffect(item) {
@@ -644,8 +645,7 @@
       message += `속도 +${item.effectValue}.`;
     }
 
-    el.shopMessage.textContent = message;
-    el.shopMessage.classList.remove("error");
+    return message;
   }
 
   function updateAudioToggleText() {
