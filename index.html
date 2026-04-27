@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monster Rogue Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="game-shell card" id="game-shell">
+      <header class="top-bar card">
+        <div>
+          <h1>오리지널 몬스터 로그라이크</h1>
+          <p class="sub">브라우저 실행형 · 데이터 수정형 프로토타입</p>
+        </div>
+        <button id="global-audio-toggle" class="small-btn">🔇 음소거</button>
+      </header>
+
+      <section id="start-screen" class="screen card">
+        <div class="start-header">
+          <h2>게임 시작</h2>
+          <button id="start-audio-toggle" class="small-btn">🎵 음악 켜기/끄기</button>
+        </div>
+        <p id="best-round-text">최고 기록: 라운드 0</p>
+        <p>스타터 몬스터를 선택하세요.</p>
+        <div id="starter-list" class="starter-grid"></div>
+      </section>
+
+      <section id="battle-screen" class="screen hidden">
+        <div class="hud card">
+          <div><strong>라운드:</strong> <span id="round-text">1</span></div>
+          <div><strong>골드:</strong> <span id="gold-text">0</span></div>
+        </div>
+
+        <div class="battle-arena card">
+          <article class="monster-card">
+            <h3 id="player-name"></h3>
+            <p id="player-level-exp"></p>
+            <div class="bar-group">
+              <label>HP</label>
+              <div class="bar hp"><span id="player-hp-fill"></span></div>
+              <small id="player-hp"></small>
+            </div>
+            <div class="bar-group">
+              <label>EXP</label>
+              <div class="bar exp"><span id="player-exp-fill"></span></div>
+            </div>
+            <p id="player-stats"></p>
+            <div id="player-image" class="monster-image-wrap lg"></div>
+          </article>
+
+          <article class="monster-card enemy-side">
+            <h3 id="enemy-name"></h3>
+            <p id="enemy-level"></p>
+            <div class="bar-group">
+              <label>HP</label>
+              <div class="bar hp"><span id="enemy-hp-fill"></span></div>
+              <small id="enemy-hp"></small>
+            </div>
+            <p id="enemy-stats"></p>
+            <div id="enemy-image" class="monster-image-wrap lg"></div>
+          </article>
+        </div>
+
+        <article class="card">
+          <h3>기술 선택</h3>
+          <div id="skill-buttons" class="skill-grid"></div>
+        </article>
+
+        <article class="card">
+          <h3>전투 로그</h3>
+          <div id="battle-log" class="log-box"></div>
+        </article>
+      </section>
+
+      <section id="shop-screen" class="screen hidden card">
+        <h2>상점</h2>
+        <p><strong>현재 골드:</strong> <span id="shop-gold"></span></p>
+        <p><strong>현재 HP:</strong> <span id="shop-hp"></span></p>
+        <p id="shop-message" class="shop-message"></p>
+        <div id="shop-item-list" class="item-grid"></div>
+        <button id="next-battle-btn" class="big-btn">다음 전투로</button>
+      </section>
+
+      <section id="gameover-screen" class="screen hidden card">
+        <h2>게임 오버</h2>
+        <p id="gameover-text"></p>
+        <button id="restart-btn" class="big-btn">다시 시작</button>
+      </section>
+    </section>
+  </main>
+
+  <script src="data/skills.js"></script>
+  <script src="data/items.js"></script>
+  <script src="data/monsters.js"></script>
+  <script src="data/bosses.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

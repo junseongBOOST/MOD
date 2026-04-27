@@ -1,0 +1,307 @@
+:root {
+  --card: rgba(18, 27, 45, 0.92);
+  --text: #e9efff;
+  --muted: #9faecc;
+  --accent: #63c5ff;
+  --danger: #ff6f6f;
+  --ok: #73e49c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #0e1626;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.game-shell {
+  background-image: url("assets/backgrounds/battle_bg.png"), linear-gradient(180deg, #0f1420 0%, #171f32 100%);
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: soft-light;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #32486f;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+  backdrop-filter: blur(3px);
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.small-btn {
+  min-height: 38px;
+  padding: 8px 12px;
+}
+
+.start-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.hidden {
+  display: none;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+}
+
+.starter-grid,
+.skill-grid,
+.item-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.starter-grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.skill-grid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.item-grid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.battle-arena {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.monster-card {
+  border: 1px solid #2f4368;
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(12, 20, 35, 0.7);
+}
+
+.enemy-side {
+  text-align: right;
+}
+
+.monster-card p,
+.monster-card h3 {
+  margin: 4px 0;
+}
+
+.bar-group {
+  margin: 8px 0;
+}
+
+.bar-group label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.bar {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: #1b2a42;
+  border: 1px solid #35527b;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  transition: width 0.25s ease;
+}
+
+.bar.hp span {
+  background: linear-gradient(90deg, #42d890, #1eae72);
+}
+
+.bar.exp span {
+  background: linear-gradient(90deg, #6fd0ff, #418af0);
+}
+
+.monster-image-wrap {
+  width: 100%;
+  border-radius: 12px;
+  background: #111b2e;
+  border: 1px dashed #30476e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.monster-image-wrap.lg {
+  min-height: 220px;
+}
+
+.monster-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.fallback-box {
+  width: 100%;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.3rem;
+  color: var(--muted);
+}
+
+button {
+  border: 1px solid #3d5381;
+  background: #263757;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  min-height: 46px;
+  font-size: 0.98rem;
+}
+
+button:hover {
+  background: #2e446e;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.skill-grid button {
+  font-size: 1rem;
+  min-height: 54px;
+}
+
+.big-btn {
+  width: 100%;
+  margin-top: 12px;
+  font-size: 1.05rem;
+}
+
+.log-box {
+  max-height: 210px;
+  overflow-y: auto;
+  background: #10192c;
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid #2d4269;
+}
+
+.log-line {
+  margin: 0 0 8px;
+  color: #d6e2ff;
+}
+
+.shop-message {
+  min-height: 22px;
+  color: var(--ok);
+}
+
+.shop-message.error {
+  color: var(--danger);
+}
+
+.item-unaffordable {
+  opacity: 0.65;
+  border-color: #744848;
+}
+
+.levelup-flash {
+  animation: levelupFlash 0.5s ease;
+}
+
+.attack-anim {
+  animation: attackDash 0.22s ease;
+}
+
+.hit-anim {
+  animation: hitShake 0.24s ease;
+}
+
+@keyframes attackDash {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(16px); }
+  100% { transform: translateX(0); }
+}
+
+.enemy-side .attack-anim {
+  animation-name: attackDashEnemy;
+}
+
+@keyframes attackDashEnemy {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-16px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes hitShake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes levelupFlash {
+  0% { box-shadow: 0 0 0 rgba(99, 197, 255, 0); }
+  50% { box-shadow: 0 0 20px rgba(99, 197, 255, 0.8); }
+  100% { box-shadow: 0 0 0 rgba(99, 197, 255, 0); }
+}
+
+@media (max-width: 780px) {
+  .battle-arena {
+    grid-template-columns: 1fr;
+  }
+
+  .enemy-side {
+    text-align: left;
+  }
+
+  .top-bar,
+  .start-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  button {
+    font-size: 1rem;
+  }
+}
